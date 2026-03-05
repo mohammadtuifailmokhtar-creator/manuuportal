@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Login | Study Resource Portal</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+/* ===== Animated Background ===== */
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#0d6efd,#6610f2,#198754,#0dcaf0);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== Glass Card ===== */
+.auth-box{
+  width:350px;
+  padding:35px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+  animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{opacity:0;transform:scale(0.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ===== Title ===== */
+.auth-box h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#fff;
+}
+
+/* ===== Input ===== */
+.input-box{
+  position:relative;
+  margin-bottom:22px;
+}
+
+.input-box input{
+  width:100%;
+  padding:14px 40px 14px 14px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:10px;
+  color:#fff;
+  outline:none;
+}
+
+.input-box label{
+  position:absolute;
+  top:50%;
+  left:14px;
+  color:#ddd;
+  font-size:14px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  transition:0.3s;
+}
+
+.input-box input:focus + label,
+.input-box input:not(:placeholder-shown) + label{
+  top:-8px;
+  font-size:12px;
+  background:rgba(0,0,0,0.5);
+  padding:0 6px;
+  border-radius:4px;
+}
+
+/* ===== Show Hide ===== */
+.toggle-pass{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* ===== Button ===== */
+button{
+  width:100%;
+  padding:14px;
+  background:#fff;
+  color:#000;
+  border:none;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{background:#eee}
+
+/* ===== Loader ===== */
+.loader{
+  width:18px;
+  height:18px;
+  border:3px solid #ccc;
+  border-top:3px solid #000;
+  border-radius:50%;
+  display:none;
+  animation:spin 1s linear infinite;
+  margin-left:8px;
+}
+
+@keyframes spin{100%{transform:rotate(360deg)}}
+
+button.loading span{display:none}
+button.loading .loader{display:inline-block}
+
+/* ===== Switch ===== */
+.switch{
+  margin-top:15px;
+  text-align:center;
+  color:#fff;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* ===== Message ===== */
+#msg{
+  margin-top:12px;
+  text-align:center;
+  font-size:14px;
+  color:#ffdede;
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-box">
+  <h2 id="title">Login</h2>
+
+  <div class="input-box">
+    <input type="text" id="username" required placeholder=" ">
+    <label>Username</label>
+  </div>
+
+  <div class="input-box">
+    <input type="password" id="password" required placeholder=" ">
+    <label>Password</label>
+    <span class="toggle-pass" onclick="togglePassword()">👁</span>
+  </div>
+
+  <button id="actionBtn">
+    <span>Login</span>
+    <span class="loader"></span>
+  </button>
+
+  <div class="switch" id="switchText">Don't have an account? Register</div>
+  <div id="msg"></div>
+</div>
+
+<script>
+const title=document.getElementById("title");
+const btn=document.getElementById("actionBtn");
+const switchText=document.getElementById("switchText");
+const msg=document.getElementById("msg");
+
+btn.onclick=login;
+switchText.onclick=toggleForm;
+
+function getUsers(){
+  return JSON.parse(localStorage.getItem("users")||"[]");
+}
+function saveUsers(u){
+  localStorage.setItem("users",JSON.stringify(u));
+}
+
+function login(){
+  btn.classList.add("loading");
+  btn.disabled=true;
+
+  setTimeout(()=>{
+    let u=username.value.trim();
+    let p=password.value.trim();
+    let f=getUsers().find(x=>x.username===u && x.password===p);
+
+    btn.classList.remove("loading");
+    btn.disabled=false;
+
+    if(f){
+      localStorage.setItem("loggedIn","true");
+      location.href="index.html";
+    }else{
+      msg.innerText="Invalid username or password";
+    }
+  },1200);
+}
+
+function register(){
+  let u=username.value.trim();
+  let p=password.value.trim();
+  if(!u||!p){
+    msg.innerText="All fields required";return;
+  }
+  let us=getUsers();
+  if(us.find(x=>x.username===u)){
+    msg.innerText="Username already exists";return;
+  }
+  us.push({username:u,password:p});
+  saveUsers(us);
+  msg.style.color="#b6ffdd";
+  msg.innerText="Registration successful! Please login.";
+  toggleForm();
+}
+
+function toggleForm(){
+  msg.innerText="";
+  msg.style.color="#ffdede";
+  if(title.innerText==="Login"){
+    title.innerText="Register";
+    btn.querySelector("span").innerText="Register";
+    btn.onclick=register;
+    switchText.innerText="Already have an account? Login";
+  }else{
+    title.innerText="Login";
+    btn.querySelector("span").innerText="Login";
+    btn.onclick=login;
+    switchText.innerText="Don't have an account? Register";
+  }
+}
+
+function togglePassword(){
+  password.type = password.type==="password"?"text":"password";
+}
+</script>
+
+</body>
+</html>

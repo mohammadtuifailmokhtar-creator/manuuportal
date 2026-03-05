@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>MANUU Polytechnic - Notes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Polyfills for older browsers -->
+  <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8/dist/polyfill.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fetch-polyfill@0.0.2/fetch.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/object-fit-images@3/dist/ofi.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR (SAME) -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <a href="https://manuu.edu.in/University/SCSIT/Polytechnic-Bangalore/Contact"><img src="images/logo.jpg" width="30" class="me-2"></a>
+      <strong>MANUU Polytechnic Bangalore</strong>
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="pyqs.html">PYQs Paper</a></li>
+        <li class="nav-item"><a class="nav-link" href="syllabus.html">Syllabus</a></li>
+        <li class="nav-item"><a class="nav-link active" href="notes.html">Notes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO (NO IMAGE) -->
+<div class="hero hero-no-image">
+  <div class="overlay">
+    <h3>Notes & Study Materials</h3>
+    <h9>Download branch-wise, semester-wise, and subject-wise notes for MANUU Polytechnic students.</h9>
+  </div>
+</div>
+
+<!-- NOTES SECTION -->
+<div class="container py-5">
+  <h2 class="text-center mb-4">Download Notes</h2>
+
+  <!-- First line: selects -->
+  <div class="d-flex justify-content-center gap-3 mb-3">
+    <select id="branch" class="form-select">
+      <option value="">Select Branch</option>
+    </select>
+
+    <select id="semester" class="form-select">
+      <option value="">Select Semester</option>
+    </select>
+
+    <select id="subject" class="form-select">
+      <option value="">Select Subject</option>
+    </select>
+  </div>
+
+  <!-- Second line: button -->
+  <div class="text-center">
+    <a id="downloadBtn" href="#" class="btn btn-primary" download disabled>Download Notes</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container text-center">
+    <div class="footer-brand"><strong>MANUU Polytechnic</strong></div>
+    <p class="footer-description">
+      Branch-wise and semester-wise study notes for diploma students.
+    </p>
+    <div class="footer-contact">
+      <span>📍 Naagarabhaavi , Bangalore, India</span> | 
+      <span>📞 +91 8023181726</span> | 
+      <span>✉️ m.riazurrahaman@gmail.com</span>
+    </div>
+    <div class="footer-copy">&copy; 2026 MANUU Polytechnic. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/notes.js"></script>
+<script>
+  // Initialize polyfills
+  if (typeof window.Promise === 'undefined') {
+    console.log('Promise polyfill loaded for older browsers');
+  }
+  if (typeof window.fetch === 'undefined') {
+    console.log('Fetch polyfill loaded for older browsers');
+  }
+  // For IE: object-fit images
+  if (window.ofi) {
+    ofi();
+  }
+</script>
+</body>
+</html>

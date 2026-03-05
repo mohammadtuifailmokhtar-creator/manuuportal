@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>MANUU Polytechnic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Polyfills for older browsers -->
+  <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8/dist/polyfill.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fetch-polyfill@0.0.2/fetch.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/object-fit-images@3/dist/ofi.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR (same everywhere) -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <a href="https://manuu.edu.in/University/SCSIT/Polytechnic-Bangalore/Contact"><img src="images/logo.jpg" width="30" class="me-2"></a>
+      <strong>MANUU Polytechnic Bangalore</strong>
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="pyqs.html">PYQs Paper</a></li>
+        <li class="nav-item"><a class="nav-link" href="syllabus.html">Syllabus</a></li>
+        <li class="nav-item"><a class="nav-link" href="notes.html">Notes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="overlay">
+    <h1>Maulana Azad National Urdu University</h1>
+    <p>MANUU Polytechnic Question Papers & Study Material Portal</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo / Brand -->
+    <div class="footer-brand">
+      <strong>MANUU Polytechnic Bangalore</strong>
+    </div>
+
+    <!-- Description -->
+    <p class="footer-description">
+      Access Previous Year Question Papers (PYQs), Syllabus, and Notes for CSE, ECE, and Civil Engineering branches. 
+      Select your branch, semester, and subject to view or download PDFs easily.
+    </p>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <span>📍 Naagarabhaavi , Bangalore, India</span> | 
+      <span>📞 +91 8023181726</span> | 
+      <span>✉️ m.riazurrahaman@gmail.com</span>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-copy">
+      &copy; 2026 MANUU Polytechnic. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Initialize polyfills
+  if (typeof window.Promise === 'undefined') {
+    console.log('Promise polyfill loaded for older browsers');
+  }
+  if (typeof window.fetch === 'undefined') {
+    console.log('Fetch polyfill loaded for older browsers');
+  }
+  // For IE: object-fit images
+  if (window.ofi) {
+    ofi();
+  }
+</script>
+</body>
+</html>
